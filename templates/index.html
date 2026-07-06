@@ -3,117 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11131f">
-  <title>Spendly — Personal Expense Tracker</title>
+  <meta name="theme-color" content="#071a2f">
+  <meta name="description" content="Modern MongoDB personal expense tracker with budgets, analytics, recurring payments and CSV export.">
+  <title>Finora — Personal Finance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#"><span class="brand-mark">S</span><span>Spendly</span></a>
+    <a class="brand" href="#overview"><span class="brand-mark">F</span><span>Finora</span></a>
+    <p class="nav-label">Workspace</p>
     <nav>
-      <a class="nav-link active" href="#dashboard"><span>⌂</span> Overview</a>
-      <a class="nav-link" href="#transactions"><span>↔</span> Transactions</a>
-      <a class="nav-link" href="#insights"><span>◔</span> Insights</a>
+      <a class="active" href="#overview"><span>⌂</span> Overview</a>
+      <a href="#transactions"><span>↔</span> Transactions</a>
+      <a href="#analytics"><span>◔</span> Analytics</a>
+      <a href="#budgets"><span>◎</span> Budget</a>
     </nav>
-    <div class="sidebar-card">
-      <span class="sparkle">✦</span>
-      <strong>Small steps, big goals.</strong>
-      <p>Track every rupee and make your money work smarter.</p>
-    </div>
-    <div class="profile">
-      <span class="avatar">KD</span>
-      <div><strong>My Wallet</strong><small>{{ store_mode }}</small></div>
-      <span>•••</span>
-    </div>
+    <div class="upgrade-card"><span>✦ Smart money habit</span><strong>Know where every rupee goes.</strong><p>Track consistently and spend with intention.</p></div>
+    <div class="profile"><span class="avatar">KD</span><div><strong>My finances</strong><small>{{ store_mode }}</small></div><i>•••</i></div>
   </aside>
 
   <main>
     <header>
-      <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">☰</button>
-      <div><p class="eyebrow" id="todayLabel"></p><h1>Good evening, <span>there.</span></h1></div>
-      <div class="header-actions">
-        <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
-        <button class="primary-button" id="openModal"><span>＋</span> Add expense</button>
+      <div class="welcome">
+        <button class="menu-button" id="menuButton">☰</button>
+        <div><p id="todayLabel"></p><h1>Your money, <span>beautifully clear.</span></h1></div>
       </div>
+      <div class="header-actions"><button class="round-button" id="themeToggle" aria-label="Toggle theme">◐</button><button class="primary-button" id="openModal"><b>＋</b> Add expense</button></div>
     </header>
 
-    <section id="dashboard" class="stats-grid">
-      <article class="stat-card total-card">
-        <div class="stat-head"><span>This month</span><span class="icon-orb purple">₹</span></div>
-        <strong id="monthlyTotal">₹0</strong>
-        <p><span class="trend up" id="monthChange">↑ 0%</span> from last month</p>
-      </article>
-      <article class="stat-card">
-        <div class="stat-head"><span>Daily average</span><span class="icon-orb orange">↗</span></div>
-        <strong id="dailyAverage">₹0</strong>
-        <p>Across <span id="activeDays">0 active days</span></p>
-      </article>
-      <article class="stat-card budget-card">
-        <div class="stat-head"><span>Monthly budget</span><button id="editBudget" class="text-button">Edit</button></div>
-        <strong id="budgetLeft">₹0 left</strong>
-        <div class="progress"><span id="budgetProgress"></span></div>
-        <p><span id="budgetSpent">₹0</span> of <span id="budgetTotal">₹30,000</span></p>
-      </article>
+    <section class="hero-strip" id="overview">
+      <div><span class="live-dot"></span><small>LIVE FINANCIAL OVERVIEW</small><h2 id="heroTotal">₹0</h2><p>spent this month</p></div>
+      <div class="hero-insight"><span>Top spending category</span><strong id="heroCategory">No expenses yet</strong><p id="heroInsight">Add a transaction to unlock insights.</p></div>
+      <button id="quickExpense">Quick add <span>→</span></button>
     </section>
 
-    <section id="insights" class="charts-grid">
-      <article class="panel spending-panel">
-        <div class="panel-title">
-          <div><p class="eyebrow">Cash flow</p><h2>Spending overview</h2></div>
-          <select id="chartRange" aria-label="Chart range"><option value="month">This month</option><option value="all">All time</option></select>
-        </div>
+    <section class="stats-grid">
+      <article><span class="stat-icon blue">↗</span><div><small>Monthly spend</small><strong id="monthlyTotal">₹0</strong><p><i id="monthChange">0%</i> vs previous month</p></div></article>
+      <article><span class="stat-icon mint">◷</span><div><small>Daily average</small><strong id="dailyAverage">₹0</strong><p id="activeDays">0 active days</p></div></article>
+      <article id="budgets"><span class="stat-icon amber">◎</span><div><small>Budget available</small><strong id="budgetLeft">₹0</strong><div class="progress"><i id="budgetProgress"></i></div><p><span id="budgetSpent">₹0</span> of <button id="editBudget">₹40,000</button></p></div></article>
+      <article><span class="stat-icon violet">↻</span><div><small>Recurring costs</small><strong id="recurringTotal">₹0</strong><p id="recurringCount">0 subscriptions</p></div></article>
+    </section>
+
+    <section class="dashboard-grid" id="analytics">
+      <article class="panel trend-panel">
+        <div class="panel-head"><div><span>SPENDING PULSE</span><h2>Daily cash flow</h2></div><select id="chartRange"><option value="month">This month</option><option value="all">All time</option></select></div>
         <div class="chart-wrap"><canvas id="spendingChart"></canvas></div>
       </article>
       <article class="panel category-panel">
-        <div class="panel-title"><div><p class="eyebrow">Breakdown</p><h2>By category</h2></div></div>
-        <div class="donut-wrap"><canvas id="categoryChart"></canvas><div class="donut-center"><strong id="categoryTotal">₹0</strong><small>Total</small></div></div>
+        <div class="panel-head"><div><span>CATEGORY MIX</span><h2>Where it went</h2></div></div>
+        <div class="donut"><canvas id="categoryChart"></canvas><div><strong id="categoryTotal">₹0</strong><small>Total spent</small></div></div>
         <div class="legend" id="categoryLegend"></div>
       </article>
     </section>
 
-    <section id="transactions" class="panel transactions-panel">
-      <div class="panel-title transactions-title">
-        <div><p class="eyebrow">Money out</p><h2>Recent transactions</h2></div>
-        <div class="table-actions">
-          <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search expenses"></label>
-          <select id="categoryFilter" aria-label="Filter category"><option value="">All categories</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select>
-          <input type="month" id="monthFilter" aria-label="Filter month">
-          <a class="secondary-button" href="/api/export">⇩ Export</a>
+    <section class="panel transactions" id="transactions">
+      <div class="panel-head transaction-head">
+        <div><span>TRANSACTION STREAM</span><h2>Latest expenses</h2></div>
+        <div class="filters">
+          <label class="search">⌕<input id="searchInput" placeholder="Search description…"></label>
+          <select id="categoryFilter"><option value="">All categories</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select>
+          <input type="month" id="monthFilter">
+          <a class="export-button" href="/api/export">⇩ Export CSV</a>
         </div>
       </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>Description</th><th>Category</th><th>Date</th><th class="amount-cell">Amount</th><th></th></tr></thead>
-          <tbody id="expenseTable"></tbody>
-        </table>
-        <div class="empty-state" id="emptyState"><span>⌕</span><h3>No expenses found</h3><p>Try a different filter or add a new expense.</p></div>
+        <table><thead><tr><th>Expense</th><th>Category</th><th>Payment</th><th>Date</th><th class="amount-cell">Amount</th><th></th></tr></thead><tbody id="expenseTable"></tbody></table>
+        <div class="empty-state" id="emptyState"><i>⌕</i><h3>No expenses match</h3><p>Adjust your filters or add a new transaction.</p></div>
       </div>
-      <div class="table-footer"><span id="resultCount">0 transactions</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+      <footer><span id="resultCount">0 transactions</span><button id="clearFilters">Clear all filters</button></footer>
     </section>
-    <footer>Made thoughtfully for better money habits <span>✦</span></footer>
   </main>
 
   <div class="modal-backdrop" id="modal" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header"><div><p class="eyebrow">Transaction details</p><h2 id="modalTitle">Add an expense</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <div class="modal-head"><div><span>EXPENSE DETAILS</span><h2 id="modalTitle">Add an expense</h2></div><button id="closeModal" aria-label="Close">×</button></div>
       <form id="expenseForm">
         <input type="hidden" id="expenseId">
-        <label>Description<input id="title" maxlength="80" placeholder="e.g. Weekly groceries" required></label>
-        <div class="form-row">
-          <label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
-          <label>Date<input id="date" type="date" required></label>
-        </div>
-        <label>Category<select id="category" required>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
-        <p class="form-error" id="formError"></p>
-        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save expense</button></div>
+        <label class="full">Description<input id="title" maxlength="80" placeholder="e.g. Weekly groceries" required></label>
+        <label>Amount (₹)<input id="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="0.00" required></label>
+        <label>Date<input id="date" type="date" required></label>
+        <label>Category<select id="category">{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
+        <label>Payment method<select id="paymentMethod"><option>UPI</option><option>Card</option><option>Cash</option><option>Net Banking</option><option>Wallet</option></select></label>
+        <label class="full">Notes <em>optional</em><textarea id="notes" maxlength="240" placeholder="Add a note about this expense…"></textarea></label>
+        <label class="recurring full"><input id="recurring" type="checkbox"><span><strong>Recurring expense</strong><small>Mark subscriptions and regular payments</small></span></label>
+        <p class="form-error full" id="formError"></p>
+        <div class="modal-actions full"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save expense</button></div>
       </form>
     </section>
   </div>
+  <div class="budget-popover" id="budgetPopover" hidden><label>Monthly budget (₹)<input id="budgetInput" type="number" min="100" max="100000000"></label><div><button id="cancelBudget">Cancel</button><button id="saveBudget">Save budget</button></div></div>
   <div class="toast" id="toast"></div>
   <script>window.CATEGORY_COLORS = {{ categories | tojson }};</script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
