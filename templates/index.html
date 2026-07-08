@@ -1,11 +1,11 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071a2f">
   <meta name="description" content="Modern MongoDB personal expense tracker with budgets, analytics, recurring payments and CSV export.">
-  <title>Finora — Personal Finance Dashboard</title>
+  <title>Finora â€” Personal Finance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,35 +17,35 @@
     <a class="brand" href="#overview"><span class="brand-mark">F</span><span>Finora</span></a>
     <p class="nav-label">Workspace</p>
     <nav>
-      <a class="active" href="#overview"><span>⌂</span> Overview</a>
-      <a href="#transactions"><span>↔</span> Transactions</a>
-      <a href="#analytics"><span>◔</span> Analytics</a>
-      <a href="#budgets"><span>◎</span> Budget</a>
+      <a class="active" href="#overview"><span>âŒ‚</span> Overview</a>
+      <a href="#transactions"><span>â†”</span> Transactions</a>
+      <a href="#analytics"><span>â—”</span> Analytics</a>
+      <a href="#budgets"><span>â—Ž</span> Budget</a>
     </nav>
-    <div class="upgrade-card"><span>✦ Smart money habit</span><strong>Know where every rupee goes.</strong><p>Track consistently and spend with intention.</p></div>
-    <div class="profile"><span class="avatar">KD</span><div><strong>My finances</strong><small>{{ store_mode }}</small></div><i>•••</i></div>
+    <div class="upgrade-card"><span>âœ¦ Smart money habit</span><strong>Know where every rupee goes.</strong><p>Track consistently and spend with intention.</p></div>
+    <div class="profile"><span class="avatar">KD</span><div><strong>My finances</strong><small>{{ store_mode }}</small></div><i>â€¢â€¢â€¢</i></div>
   </aside>
 
   <main>
     <header>
       <div class="welcome">
-        <button class="menu-button" id="menuButton">☰</button>
+        <button class="menu-button" id="menuButton">â˜°</button>
         <div><p id="todayLabel"></p><h1>Your money, <span>beautifully clear.</span></h1></div>
       </div>
-      <div class="header-actions"><button class="round-button" id="themeToggle" aria-label="Toggle theme">◐</button><button class="primary-button" id="openModal"><b>＋</b> Add expense</button></div>
+      <div class="header-actions"><button class="round-button" id="themeToggle" aria-label="Toggle theme">â—</button><button class="primary-button" id="openModal"><b>ï¼‹</b> Add expense</button></div>
     </header>
 
     <section class="hero-strip" id="overview">
-      <div><span class="live-dot"></span><small>LIVE FINANCIAL OVERVIEW</small><h2 id="heroTotal">₹0</h2><p>spent this month</p></div>
+      <div><span class="live-dot"></span><small>LIVE FINANCIAL OVERVIEW</small><h2 id="heroTotal">â‚¹0</h2><p>spent this month</p></div>
       <div class="hero-insight"><span>Top spending category</span><strong id="heroCategory">No expenses yet</strong><p id="heroInsight">Add a transaction to unlock insights.</p></div>
-      <button id="quickExpense">Quick add <span>→</span></button>
+      <button id="quickExpense">Quick add <span>â†’</span></button>
     </section>
 
     <section class="stats-grid">
-      <article><span class="stat-icon blue">↗</span><div><small>Monthly spend</small><strong id="monthlyTotal">₹0</strong><p><i id="monthChange">0%</i> vs previous month</p></div></article>
-      <article><span class="stat-icon mint">◷</span><div><small>Daily average</small><strong id="dailyAverage">₹0</strong><p id="activeDays">0 active days</p></div></article>
-      <article id="budgets"><span class="stat-icon amber">◎</span><div><small>Budget available</small><strong id="budgetLeft">₹0</strong><div class="progress"><i id="budgetProgress"></i></div><p><span id="budgetSpent">₹0</span> of <button id="editBudget">₹40,000</button></p></div></article>
-      <article><span class="stat-icon violet">↻</span><div><small>Recurring costs</small><strong id="recurringTotal">₹0</strong><p id="recurringCount">0 subscriptions</p></div></article>
+      <article><span class="stat-icon blue">â†—</span><div><small>Monthly spend</small><strong id="monthlyTotal">â‚¹0</strong><p><i id="monthChange">0%</i> vs previous month</p></div></article>
+      <article><span class="stat-icon mint">â—·</span><div><small>Daily average</small><strong id="dailyAverage">â‚¹0</strong><p id="activeDays">0 active days</p></div></article>
+      <article id="budgets"><span class="stat-icon amber">â—Ž</span><div><small>Budget available</small><strong id="budgetLeft">â‚¹0</strong><div class="progress"><i id="budgetProgress"></i></div><p><span id="budgetSpent">â‚¹0</span> of <button id="editBudget">â‚¹40,000</button></p></div></article>
+      <article><span class="stat-icon violet">â†»</span><div><small>Recurring costs</small><strong id="recurringTotal">â‚¹0</strong><p id="recurringCount">0 subscriptions</p></div></article>
     </section>
 
     <section class="dashboard-grid" id="analytics">
@@ -55,7 +55,7 @@
       </article>
       <article class="panel category-panel">
         <div class="panel-head"><div><span>CATEGORY MIX</span><h2>Where it went</h2></div></div>
-        <div class="donut"><canvas id="categoryChart"></canvas><div><strong id="categoryTotal">₹0</strong><small>Total spent</small></div></div>
+        <div class="donut"><canvas id="categoryChart"></canvas><div><strong id="categoryTotal">â‚¹0</strong><small>Total spent</small></div></div>
         <div class="legend" id="categoryLegend"></div>
       </article>
     </section>
@@ -64,15 +64,15 @@
       <div class="panel-head transaction-head">
         <div><span>TRANSACTION STREAM</span><h2>Latest expenses</h2></div>
         <div class="filters">
-          <label class="search">⌕<input id="searchInput" placeholder="Search description…"></label>
+          <label class="search">âŒ•<input id="searchInput" placeholder="Search descriptionâ€¦"></label>
           <select id="categoryFilter"><option value="">All categories</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select>
           <input type="month" id="monthFilter">
-          <a class="export-button" href="/api/export">⇩ Export CSV</a>
+          <a class="export-button" href="/api/export">â‡© Export CSV</a>
         </div>
       </div>
       <div class="table-wrap">
         <table><thead><tr><th>Expense</th><th>Category</th><th>Payment</th><th>Date</th><th class="amount-cell">Amount</th><th></th></tr></thead><tbody id="expenseTable"></tbody></table>
-        <div class="empty-state" id="emptyState"><i>⌕</i><h3>No expenses match</h3><p>Adjust your filters or add a new transaction.</p></div>
+        <div class="empty-state" id="emptyState"><i>âŒ•</i><h3>No expenses match</h3><p>Adjust your filters or add a new transaction.</p></div>
       </div>
       <footer><span id="resultCount">0 transactions</span><button id="clearFilters">Clear all filters</button></footer>
     </section>
@@ -80,24 +80,41 @@
 
   <div class="modal-backdrop" id="modal" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head"><div><span>EXPENSE DETAILS</span><h2 id="modalTitle">Add an expense</h2></div><button id="closeModal" aria-label="Close">×</button></div>
+      <div class="modal-head"><div><span>EXPENSE DETAILS</span><h2 id="modalTitle">Add an expense</h2></div><button id="closeModal" aria-label="Close">Ã—</button></div>
       <form id="expenseForm">
         <input type="hidden" id="expenseId">
         <label class="full">Description<input id="title" maxlength="80" placeholder="e.g. Weekly groceries" required></label>
-        <label>Amount (₹)<input id="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="0.00" required></label>
+        <label>Amount (â‚¹)<input id="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="0.00" required></label>
         <label>Date<input id="date" type="date" required></label>
         <label>Category<select id="category">{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
         <label>Payment method<select id="paymentMethod"><option>UPI</option><option>Card</option><option>Cash</option><option>Net Banking</option><option>Wallet</option></select></label>
-        <label class="full">Notes <em>optional</em><textarea id="notes" maxlength="240" placeholder="Add a note about this expense…"></textarea></label>
+        <label class="full">Notes <em>optional</em><textarea id="notes" maxlength="240" placeholder="Add a note about this expenseâ€¦"></textarea></label>
         <label class="recurring full"><input id="recurring" type="checkbox"><span><strong>Recurring expense</strong><small>Mark subscriptions and regular payments</small></span></label>
         <p class="form-error full" id="formError"></p>
         <div class="modal-actions full"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save expense</button></div>
       </form>
     </section>
   </div>
-  <div class="budget-popover" id="budgetPopover" hidden><label>Monthly budget (₹)<input id="budgetInput" type="number" min="100" max="100000000"></label><div><button id="cancelBudget">Cancel</button><button id="saveBudget">Save budget</button></div></div>
+  <div class="budget-popover" id="budgetPopover" hidden><label>Monthly budget (â‚¹)<input id="budgetInput" type="number" min="100" max="100000000"></label><div><button id="cancelBudget">Cancel</button><button id="saveBudget">Save budget</button></div></div>
   <div class="toast" id="toast"></div>
   <script>window.CATEGORY_COLORS = {{ categories | tojson }};</script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <footer class="site-footer">
+    <div class="footer-banner">
+      <img src="{{ url_for('static', filename='Footer.png') }}" alt="Google Search - K.C.Dhanunjay Infosys special features, contact number, address and website" loading="lazy" decoding="async">
+    </div>
+    <div class="footer-contact">
+      <div>
+        <span class="footer-label">Training &amp; Project Support</span>
+        <h2>Google Search - K.C.Dhanunjay Infosys</h2>
+        <p>Expert faculty, practical training, certification, placement support and flexible batches.</p>
+      </div>
+      <div class="footer-actions">
+        <a href="https://wa.me/9494705353" target="_blank" rel="noopener">Call 9494705353</a>
+        <a href="https://kcdhanunjayinfosys.onrender.com/" target="_blank" rel="noopener">Visit Website</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 K.C.Dhanunjay Infosys</span><span>Near APSRTC Busstand, Above Friends Hotel, Guntakal - 515801</span></div>
+  </footer>
 </body>
 </html>
